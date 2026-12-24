@@ -356,10 +356,12 @@ tests/
 ├── test_export.py               #   4 tests: CSV export
 ├── test_currency.py             #  37 tests: account currencies: one currency per report, CLI --currency
 ├── test_backup.py               #  17 tests: zip creation, monthly checks, formatting
+├── test_theme.py                #   6 tests: theme fonts, secrets and Docker files
+├── test_install.py              #   5 tests: Python checks in install.sh and update.sh
 └── test_integration.py          #   4 tests: end-to-end workflows
 ```
 
-**Total: 941 tests** (about 50 seconds). CI (`.github/workflows/ci.yml`) runs them on Python 3.10 and 3.12, plus `black --check .` and `ruff check .` (settings in `pyproject.toml`).
+**Total: 955 tests** (about 50 seconds). CI (`.github/workflows/ci.yml`) runs them on Python 3.10 and 3.12, plus `black --check .` and `ruff check .` (settings in `pyproject.toml`).
 
 ### Test design principles
 
@@ -495,7 +497,7 @@ The parser will automatically work with `ingest` (auto-detected or via `--bank n
 | `expense_tracker/advisor.py` | 766 | LLM advisor prompts and context file |
 | `expense_tracker/gui.py` | 1370 | Streamlit web interface (7 pages: Dashboard, Transactions, Categorize, Rules, Import, Tools, Manual) |
 | `expense_tracker/cli.py` | 1896 | argparse CLI with 18 subcommands |
-| `Dockerfile` | 29 | Docker image definition (Python 3.12 slim, deps, GUI entrypoint) |
+| `Dockerfile` | – | Docker image definition (Python 3.12 slim, deps, GUI entrypoint) |
 | `docker-compose.yml` | 38 | Orchestrates GUI + cron services with bind mounts |
 | `cron/daily-sync.sh` | 104 | Automated daily fetch + ingest + report generation script |
 | `scripts/env.sh` | 39 | Shared shell setup: project root and venv Python for the other scripts |
