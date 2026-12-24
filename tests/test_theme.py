@@ -30,4 +30,13 @@ def test_font_licenses_ship_with_the_fonts():
 
 def test_dockerfile_copies_the_config():
     docker = (ROOT / "Dockerfile").read_text(encoding="utf-8")
-    assert "COPY .streamlit/" in docker
+    assert "COPY .streamlit/config.toml" in docker
+    assert "COPY .streamlit/ " not in docker
+
+
+def test_secrets_stay_out_of_git_and_the_image():
+    root = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    docker = (ROOT / ".dockerignore").read_text(encoding="utf-8")
+    assert ".streamlit/secrets.toml" in root
+    for name in (".git", ".venv", "data/", "raw/", "reports/"):
+        assert name in docker.splitlines(), name

@@ -1,0 +1,17 @@
+# Keep personal data, secrets and tooling out of the build context.
+# The Dockerfile only copies requirements.txt, bank_ingest.py,
+# expense_tracker/ and .streamlit/config.toml.
+.git
+.github
+.venv
+data/
+raw/
+reports/
+backups/
+.streamlit/secrets.toml
+.env
+*.ods
+*.xlsx
+__pycache__/
+*.py[cod]
+.pytest_cache/

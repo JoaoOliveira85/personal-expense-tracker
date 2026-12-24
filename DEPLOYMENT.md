@@ -32,6 +32,7 @@ The Docker setup uses **bind mounts** so your data lives on the host filesystem 
 personal-expense-tracker/
 ├── docker-compose.yml      # Orchestrates both services
 ├── Dockerfile              # App image definition
+├── .dockerignore           # Keeps data, secrets and .git out of the build
 ├── cron/
 │   └── daily-sync.sh       # Automated daily sync script
 ├── data/                   # ← persisted on host (bind mount)
@@ -66,6 +67,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application code
 COPY bank_ingest.py .
 COPY expense_tracker/ expense_tracker/
+# Theme (the fonts are in expense_tracker/static). Only config.toml: never
+# secrets.toml or anything else that may sit in .streamlit/.
+COPY .streamlit/config.toml .streamlit/config.toml
 
 # Create runtime directories (will be overridden by bind mounts)
 RUN mkdir -p raw data backups reports
@@ -77,6 +81,23 @@ CMD ["python", "-m", "streamlit", "run", "expense_tracker/gui.py", \
      "--server.headless", "true", \
      "--server.address", "0.0.0.0", \
      "--browser.gatherUsageStats", "false"]
+```
+
+Also create a `.dockerignore` next to it. The build only copies `requirements.txt`, `bank_ingest.py`, `expense_tracker/` and `.streamlit/config.toml`, but without this file Docker still sends the whole folder, your data included, to the build:
+
+```
+.git
+.venv
+data/
+raw/
+reports/
+backups/
+.streamlit/secrets.toml
+.env
+*.ods
+*.xlsx
+__pycache__/
+.pytest_cache/
 ```
 
 ### Building the image
