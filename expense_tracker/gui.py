@@ -969,7 +969,9 @@ elif page == "Tools":
 
     if _show_email_form:
         with st.form("email_config"):
-            st.caption(
+            # Not a caption: captions are drawn at 60% opacity, which leaves
+            # the links below 3:1.
+            st.markdown(
                 "For Gmail, use an [App Password](https://myaccount.google.com/apppasswords). "
                 "For Outlook, use an [App Password](https://account.live.com/proofs/AppPassword)."
             )
