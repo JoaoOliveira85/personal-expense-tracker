@@ -53,8 +53,10 @@ blueColor = "#0a5f75"
 violetColor = "#5b45c9"
 grayColor = "#444444"
 
+# Captions are drawn at 60% opacity, so the light sidebar uses the page
+# color: on the darker surface color they fall below 4.5:1.
 [theme.light.sidebar]
-backgroundColor = "#e6e3d9"
+backgroundColor = "#f2f0e8"
 secondaryBackgroundColor = "#fbfaf6"
 
 [theme.dark]
