@@ -10,7 +10,8 @@
 # What it does:
 #   1. Optionally checks out a specific git branch
 #   2. Checks that Python 3.10+ is available
-#   3. Creates a virtual environment (.venv) if it doesn't exist
+#   3. Creates a virtual environment (.venv) if it doesn't exist, or rebuilds
+#      one made by an older Python (only .venv; your data is never touched)
 #   4. Installs/upgrades Python dependencies from requirements.txt
 #   5. Creates the raw/ and data/ directories if missing
 #   6. Creates a starter rules.csv if one doesn't exist
@@ -74,13 +75,14 @@ fi
 echo "Checking dependencies..."
 echo
 
+# Prints "ok" when the Python given is 3.10 or newer.
+py_ok() { "$1" -c "import sys; print('ok' if sys.version_info >= (3, 10) else 'old')" 2>/dev/null; }
+
 PYTHON=""
-for cmd in python3 python; do
+for cmd in python3 python3.13 python3.12 python3.11 python3.10 python; do
     if command -v "$cmd" &>/dev/null; then
-        version=$("$cmd" -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')" 2>/dev/null)
-        major=$("$cmd" -c "import sys; print(sys.version_info.major)" 2>/dev/null)
-        minor=$("$cmd" -c "import sys; print(sys.version_info.minor)" 2>/dev/null)
-        if [ "$major" -ge 3 ] && [ "$minor" -ge 10 ] 2>/dev/null; then
+        version=$("$cmd" -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')" 2>/dev/null || echo "?")
+        if [ "$(py_ok "$cmd")" = "ok" ]; then
             PYTHON="$cmd"
             ok "Found $cmd $version"
             break
@@ -91,13 +93,24 @@ for cmd in python3 python; do
 done
 
 if [ -z "$PYTHON" ]; then
-    fail "Python 3.10+ is required but not found. Please install it first:
-       macOS:   brew install python3
+    fail "Python 3.10+ is required but not found. Nothing was changed. Please install it first:
+       macOS:   brew install python@3.12
        Ubuntu:  sudo apt install python3
        Windows: https://www.python.org/downloads/"
 fi
 
 # ── 2. Virtual environment ───────────────────────────────────────────────
+# An existing .venv made by an older Python cannot install the packages.
+# Only the .venv folder is rebuilt, and only if it really is a virtual
+# environment (it has pyvenv.cfg); data/, raw/ and your files are not touched.
+if [ -d ".venv" ] && [ "$(py_ok .venv/bin/python)" != "ok" ]; then
+    if [ -L ".venv" ] || [ ! -f ".venv/pyvenv.cfg" ]; then
+        fail ".venv does not use Python 3.10+, and it does not look like a virtual environment, so it was left alone. Move it away and run ./install.sh again."
+    fi
+    warn ".venv uses Python older than 3.10 (or is broken): rebuilding it with $PYTHON $version"
+    rm -rf -- .venv
+fi
+
 if [ ! -d ".venv" ]; then
     echo
     echo "Creating virtual environment..."

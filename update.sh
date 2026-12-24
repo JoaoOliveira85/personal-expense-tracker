@@ -11,6 +11,7 @@
 # remote (origin) while still receiving code updates.
 #
 # What it does:
+#   0. Checks that Python 3.10+ exists (before anything is merged)
 #   1. Makes sure a remote points at the upstream repo (adds 'upstream' if not)
 #   2. Fetches the upstream branch and merges it into the current branch
 #   3. Re-runs install.sh if dependencies changed
@@ -45,6 +46,20 @@ fail() { echo -e "${RED}✗${NC} $1"; exit 1; }
 # ── Check git is available ───────────────────────────────────────────────
 if ! command -v git &>/dev/null; then
     fail "git is not installed. Please install it first."
+fi
+
+# ── Check Python 3.10+ is available, before anything is merged ───────────
+# From version 2.1.0 the code needs Python 3.10 or newer.
+HAVE_PY=""
+for cmd in python3 python3.13 python3.12 python3.11 python3.10 python; do
+    if command -v "$cmd" &>/dev/null && \
+       [ "$("$cmd" -c "import sys; print('ok' if sys.version_info >= (3, 10) else 'old')" 2>/dev/null)" = "ok" ]; then
+        HAVE_PY="$cmd"
+        break
+    fi
+done
+if [ -z "$HAVE_PY" ]; then
+    fail "Python 3.10+ is required but not found. Nothing was changed. Install it first (macOS: brew install python@3.12), then run ./update.sh again."
 fi
 
 # ── Check we're in a git repo ────────────────────────────────────────────
