@@ -16,6 +16,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application code
 COPY bank_ingest.py .
 COPY expense_tracker/ expense_tracker/
+# Theme (the fonts are in expense_tracker/static). Only config.toml: never
+# secrets.toml or anything else that may sit in .streamlit/.
+COPY .streamlit/config.toml .streamlit/config.toml
 
 # Create runtime directories (will be overridden by bind mounts)
 RUN mkdir -p raw data backups reports

@@ -13,6 +13,9 @@ expense-report.xlsx
 reports/
 backups/
 
+# Streamlit secrets (never committed or put in the image)
+.streamlit/secrets.toml
+
 # OS
 .DS_Store
 Thumbs.db

@@ -297,6 +297,8 @@ A Streamlit-based web interface that provides graphical access to the expense tr
 - **Tools** — Email configuration (setup/update IMAP settings), fetch from email, sync ODS back to DB, download ODS and PDF reports, create backups, export CSV, import Portuguese starter rules.
 - **Manual** — Renders all project documentation (README, DEPLOYMENT, CONTRIBUTING) in tabbed view with section search. Docs are always in sync with the source markdown files.
 
+**Theme:** `.streamlit/config.toml` sets separate light and dark themes (colors, square corners, borders, chart colors) and loads the Atkinson Hyperlegible fonts from `expense_tracker/static/fonts/` through Streamlit's static file serving. The fonts are under the SIL Open Font License; the license texts sit beside them. The theme uses no Streamlit CSS class names. The Dockerfile copies `.streamlit/`; the fonts come with `expense_tracker/`.
+
 **Key implementation details:**
 - Uses `@st.cache_data(ttl=5)` for data loading to balance freshness with performance.
 - One currency at a time: a **Currency** select box in the sidebar appears only when the ledger holds several (`db.ledger_currencies()`), otherwise `resolve_currency()` picks the only one. `_load_transactions(db_path, currency)` loads that currency's rows for every page; amounts are labelled `currency_symbol()`; the ODS, PDF and CSV the GUI writes are of that currency (after an import, `_report_currency()` reads the ledger again).
@@ -354,10 +356,12 @@ tests/
 ├── test_export.py               #   4 tests: CSV export
 ├── test_currency.py             #  37 tests: account currencies: one currency per report, CLI --currency
 ├── test_backup.py               #  17 tests: zip creation, monthly checks, formatting
+├── test_theme.py                #   6 tests: theme fonts, secrets and Docker files
+├── test_install.py              #   5 tests: Python checks in install.sh and update.sh
 └── test_integration.py          #   4 tests: end-to-end workflows
 ```
 
-**Total: 941 tests** (about 50 seconds). CI (`.github/workflows/ci.yml`) runs them on Python 3.10 and 3.12, plus `black --check .` and `ruff check .` (settings in `pyproject.toml`).
+**Total: 955 tests** (about 50 seconds). CI (`.github/workflows/ci.yml`) runs them on Python 3.10 and 3.12, plus `black --check .` and `ruff check .` (settings in `pyproject.toml`).
 
 ### Test design principles
 
@@ -493,7 +497,7 @@ The parser will automatically work with `ingest` (auto-detected or via `--bank n
 | `expense_tracker/advisor.py` | 766 | LLM advisor prompts and context file |
 | `expense_tracker/gui.py` | 1370 | Streamlit web interface (7 pages: Dashboard, Transactions, Categorize, Rules, Import, Tools, Manual) |
 | `expense_tracker/cli.py` | 1896 | argparse CLI with 18 subcommands |
-| `Dockerfile` | 29 | Docker image definition (Python 3.12 slim, deps, GUI entrypoint) |
+| `Dockerfile` | – | Docker image definition (Python 3.12 slim, deps, GUI entrypoint) |
 | `docker-compose.yml` | 38 | Orchestrates GUI + cron services with bind mounts |
 | `cron/daily-sync.sh` | 104 | Automated daily fetch + ingest + report generation script |
 | `scripts/env.sh` | 39 | Shared shell setup: project root and venv Python for the other scripts |
@@ -520,7 +524,7 @@ Test files are listed with their counts under [Test structure](#test-structure).
 | `openpyxl` | >=3.1 | xlsx report generation |
 | `fpdf2` | >=2.7 | Monthly PDF report rendering |
 | `pdfplumber` | >=0.10 | PDF table extraction for bank statement parsing |
-| `streamlit` | >=1.30 | Web interface framework for the GUI |
+| `streamlit` | >=1.51 | Web interface framework for the GUI |
 | `pandas` | >=2.0 | Data manipulation for the GUI (used by Streamlit) |
 | `pytest` | >=7.0 | Test framework (dev dependency, in `requirements-dev.txt`) |
 

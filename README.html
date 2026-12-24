@@ -494,7 +494,7 @@ python bank_ingest.py advisor status    # see which months still need an answer<
   <p>What it does:</p>
   <ol>
     <li>Optionally checks out the given git branch</li>
-    <li>Checks that Python 3.9+ is installed</li>
+    <li>Checks that Python 3.10+ is installed</li>
     <li>Creates a virtual environment (<code>.venv/</code>)</li>
     <li>Installs the Python dependencies from <code>requirements.txt</code></li>
     <li>Creates the <code>raw/</code>, <code>data/</code>, <code>data/advisor/</code>, <code>backups/</code>, and <code>reports/</code> directories</li>
@@ -636,7 +636,7 @@ LISBOA</code></pre>
 <h2 id="requirements">Requirements</h2>
 
 <ul>
-  <li><strong>Python 3.9+</strong></li>
+  <li><strong>Python 3.10+</strong></li>
   <li><strong>macOS or Linux</strong> (the shell scripts use bash)</li>
   <li><strong>Excel</strong>, <strong>Numbers</strong>, <strong>LibreOffice</strong> or <strong>Google Sheets</strong> to view the xlsx report (the ODS report needs LibreOffice or Google Sheets)</li>
   <li><strong>Docker</strong> (optional, for running on a home server)</li>
@@ -654,7 +654,7 @@ LISBOA</code></pre>
 pip install -r requirements-dev.txt   # once
 python -m pytest tests/ -v</code></pre>
 
-<p>941 tests covering the CSV and PDF parsers, database, rules engine, starter rules, pattern detection, email fetch, ODS and xlsx reports, advisor, CLI, GUI, export, backup, PDF report, and end-to-end workflows. They use synthetic fixtures (no real bank data needed) and run on every push in CI, along with <code>black</code> and <code>ruff</code>.</p>
+<p>955 tests covering the CSV and PDF parsers, database, rules engine, starter rules, pattern detection, email fetch, ODS and xlsx reports, advisor, CLI, GUI, export, backup, PDF report, and end-to-end workflows. They use synthetic fixtures (no real bank data needed) and run on every push in CI, along with <code>black</code> and <code>ruff</code>.</p>
 
 <hr>
 

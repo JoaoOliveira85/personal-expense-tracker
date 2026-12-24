@@ -7,7 +7,7 @@ A personal expense tracking pipeline for Portuguese bank statements. It reads st
 I built this to track my own finances, and as a hands-on way to learn AI-assisted development and how coding agents work. The code was written by AI agents under my direction; I'm sharing it because it may be useful to others. Commits made with an agent carry a `Co-Authored-By` trailer naming the model.
 
 - **Tools** — started in [Cursor](https://cursor.com) with Claude 4.6 Opus; now [Claude Code](https://claude.com/claude-code), using models from Claude Sonnet (rule writing and matching) up to Claude Fable 5.1 (code review).
-- **Guard rails** — 941 tests on synthetic fixtures, CI running the tests plus `black` and `ruff` on every push, and small single-purpose commits.
+- **Guard rails** — 955 tests on synthetic fixtures, CI running the tests plus `black` and `ruff` on every push, and small single-purpose commits.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for architecture details and developer documentation.
 
@@ -58,6 +58,7 @@ personal-expense-tracker/
 ├── reports/                # Monthly PDF summaries
 ├── expense-report.xlsx     # Generated report (default format)
 ├── expense-report.ods      # Generated report with --format ods (open in LibreOffice)
+├── .streamlit/config.toml  # GUI theme (light and dark) and font setup
 ├── bank_ingest.py          # Main entry point (convenience wrapper)
 ├── expense_tracker/        # Python package (the actual code)
 │   ├── cli.py              # Command-line interface
@@ -84,7 +85,7 @@ personal-expense-tracker/
 ├── backups/                # Backup archives (auto + manual)
 ├── cron/                   # Automation scripts for Docker/server deployment
 │   └── daily-sync.sh       # Scheduled fetch + ingest + report generation
-├── tests/                  # Test suite (941 tests on synthetic fixtures)
+├── tests/                  # Test suite (955 tests on synthetic fixtures)
 │   └── conftest.py         # Shared fixtures + synthetic CSV builder
 ├── .github/workflows/ci.yml # CI: tests on Python 3.10 and 3.12, black, ruff
 ├── install.sh              # First-time setup script (supports --branch)
@@ -121,7 +122,7 @@ Run this once when you first clone the project (or on a new computer).
 
 What it does:
 1. Optionally checks out the specified git branch (if `--branch` is given)
-2. Checks that Python 3.9+ is installed
+2. Checks that Python 3.10+ is installed
 3. Creates a virtual environment (`.venv/`)
 4. Installs Python dependencies from `requirements.txt`
 5. Creates the `raw/`, `data/`, `data/advisor/`, `backups/`, and `reports/` directories
@@ -876,7 +877,7 @@ For the full guide — including adding to an existing docker-compose, systemd s
 
 ## Requirements
 
-- **Python 3.9+**
+- **Python 3.10+**
 - **macOS or Linux** (the shell scripts use bash)
 - **Excel**, **Numbers**, **LibreOffice** or **Google Sheets** to view the xlsx report (the ODS report needs LibreOffice or Google Sheets)
 - **Docker** (optional, for containerized deployment)
@@ -932,7 +933,7 @@ pip install -r requirements-dev.txt   # once
 python -m pytest tests/ -v
 ```
 
-941 tests covering the CSV parser, PDF parser, multi-bank parsers, database, rules engine, starter rules, pattern detection, email fetch, ODS and xlsx reports, ODS sync-back, advisor, CLI, cron script, GUI, export, backup, PDF report, and end-to-end workflows. They use synthetic fixtures (no real bank data needed) and run in well under a minute. CI runs them on Python 3.10 and 3.12, plus `black --check` and `ruff check`, on every push.
+955 tests covering the CSV parser, PDF parser, multi-bank parsers, database, rules engine, starter rules, pattern detection, email fetch, ODS and xlsx reports, ODS sync-back, advisor, CLI, cron script, GUI, export, backup, PDF report, and end-to-end workflows. They use synthetic fixtures (no real bank data needed) and run in well under a minute. CI runs them on Python 3.10 and 3.12, plus `black --check` and `ruff check`, on every push.
 
 ---
 
