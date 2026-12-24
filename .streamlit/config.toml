@@ -1,0 +1,79 @@
+# Look of the app: a plain square theme with a light and a dark variant.
+# Needs Streamlit 1.51 or newer (separate light and dark themes).
+# Fonts are served from expense_tracker/static/fonts, hence static serving.
+
+[server]
+enableStaticServing = true
+
+[theme]
+font = "Atkinson Hyperlegible Next, sans-serif"
+headingFont = "Atkinson Hyperlegible Next, sans-serif"
+codeFont = "Atkinson Hyperlegible Mono, monospace"
+baseFontSize = 14
+baseRadius = "none"
+buttonRadius = "none"
+showWidgetBorder = true
+showSidebarBorder = true
+# One set of chart colors for both variants: each reads at 3.5:1 or more
+# on both page backgrounds.
+chartCategoricalColors = ["#2063d0", "#c4501b", "#00805f", "#8f6400", "#b83280", "#7060d8"]
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Next"
+url = "app/static/fonts/atkinson-hyperlegible-next.woff2"
+weight = "200 800"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Next"
+url = "app/static/fonts/atkinson-hyperlegible-next-italic.woff2"
+weight = "200 800"
+style = "italic"
+
+[[theme.fontFaces]]
+family = "Atkinson Hyperlegible Mono"
+url = "app/static/fonts/atkinson-hyperlegible-mono.woff2"
+weight = "200 800"
+style = "normal"
+
+[theme.light]
+primaryColor = "#1746d6"
+backgroundColor = "#f2f0e8"
+secondaryBackgroundColor = "#e6e3d9"
+textColor = "#111111"
+linkColor = "#1746d6"
+borderColor = "#75726a"
+dataframeBorderColor = "#75726a"
+dataframeHeaderBackgroundColor = "#e6e3d9"
+redColor = "#b5332a"
+orangeColor = "#744c00"
+yellowColor = "#744c00"
+greenColor = "#17662c"
+blueColor = "#0a5f75"
+violetColor = "#5b45c9"
+grayColor = "#444444"
+
+[theme.light.sidebar]
+backgroundColor = "#e6e3d9"
+secondaryBackgroundColor = "#fbfaf6"
+
+[theme.dark]
+primaryColor = "#4a8aff"
+backgroundColor = "#0c0c0b"
+secondaryBackgroundColor = "#1a1918"
+textColor = "#edebe4"
+linkColor = "#4a8aff"
+borderColor = "#7a766d"
+dataframeBorderColor = "#7a766d"
+dataframeHeaderBackgroundColor = "#24221f"
+redColor = "#f27059"
+orangeColor = "#e8b33c"
+yellowColor = "#e8b33c"
+greenColor = "#7fd38a"
+blueColor = "#4fc4d6"
+violetColor = "#9085e9"
+grayColor = "#a5a29b"
+
+[theme.dark.sidebar]
+backgroundColor = "#1a1918"
+secondaryBackgroundColor = "#0c0c0b"

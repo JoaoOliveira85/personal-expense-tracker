@@ -297,6 +297,8 @@ A Streamlit-based web interface that provides graphical access to the expense tr
 - **Tools** — Email configuration (setup/update IMAP settings), fetch from email, sync ODS back to DB, download ODS and PDF reports, create backups, export CSV, import Portuguese starter rules.
 - **Manual** — Renders all project documentation (README, DEPLOYMENT, CONTRIBUTING) in tabbed view with section search. Docs are always in sync with the source markdown files.
 
+**Theme:** `.streamlit/config.toml` sets separate light and dark themes (colors, square corners, borders, chart colors) and loads the Atkinson Hyperlegible fonts from `expense_tracker/static/fonts/` through Streamlit's static file serving. The fonts are under the SIL Open Font License; the license texts sit beside them. The theme uses no Streamlit CSS class names. The Dockerfile copies `.streamlit/`; the fonts come with `expense_tracker/`.
+
 **Key implementation details:**
 - Uses `@st.cache_data(ttl=5)` for data loading to balance freshness with performance.
 - One currency at a time: a **Currency** select box in the sidebar appears only when the ledger holds several (`db.ledger_currencies()`), otherwise `resolve_currency()` picks the only one. `_load_transactions(db_path, currency)` loads that currency's rows for every page; amounts are labelled `currency_symbol()`; the ODS, PDF and CSV the GUI writes are of that currency (after an import, `_report_currency()` reads the ledger again).

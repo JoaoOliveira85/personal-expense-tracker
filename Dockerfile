@@ -16,6 +16,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application code
 COPY bank_ingest.py .
 COPY expense_tracker/ expense_tracker/
+# Theme and fonts (the fonts are in expense_tracker/static)
+COPY .streamlit/ .streamlit/
 
 # Create runtime directories (will be overridden by bind mounts)
 RUN mkdir -p raw data backups reports

@@ -58,6 +58,7 @@ personal-expense-tracker/
 ├── reports/                # Monthly PDF summaries
 ├── expense-report.xlsx     # Generated report (default format)
 ├── expense-report.ods      # Generated report with --format ods (open in LibreOffice)
+├── .streamlit/config.toml  # GUI theme (light and dark) and font setup
 ├── bank_ingest.py          # Main entry point (convenience wrapper)
 ├── expense_tracker/        # Python package (the actual code)
 │   ├── cli.py              # Command-line interface
