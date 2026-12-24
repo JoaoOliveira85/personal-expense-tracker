@@ -1,6 +1,6 @@
 """Tests for install.sh and update.sh: the Python version checks.
 
-`python3` is replaced by a stub so that no network or real venv is needed:
+Every `python3*` name is replaced by a stub so that no network or real venv is needed:
 the stub answers the version question, and fakes `-m venv` and `-m pip`.
 """
 
@@ -48,9 +48,18 @@ def _project(tmp_path: Path) -> Path:
 def _stub_bin(tmp_path: Path) -> Path:
     stub_dir = tmp_path / "bin"
     stub_dir.mkdir()
-    stub = stub_dir / "python3"
-    stub.write_text(STUB)
-    stub.chmod(0o755)
+    # Every name the scripts look for, so that no real Python on the machine is found.
+    for name in (
+        "python3",
+        "python3.13",
+        "python3.12",
+        "python3.11",
+        "python3.10",
+        "python",
+    ):
+        stub = stub_dir / name
+        stub.write_text(STUB)
+        stub.chmod(0o755)
     return stub_dir
 
 
