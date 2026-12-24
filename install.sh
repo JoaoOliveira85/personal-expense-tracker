@@ -9,7 +9,7 @@
 #
 # What it does:
 #   1. Optionally checks out a specific git branch
-#   2. Checks that Python 3.9+ is available
+#   2. Checks that Python 3.10+ is available
 #   3. Creates a virtual environment (.venv) if it doesn't exist
 #   4. Installs/upgrades Python dependencies from requirements.txt
 #   5. Creates the raw/ and data/ directories if missing
@@ -80,18 +80,18 @@ for cmd in python3 python; do
         version=$("$cmd" -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')" 2>/dev/null)
         major=$("$cmd" -c "import sys; print(sys.version_info.major)" 2>/dev/null)
         minor=$("$cmd" -c "import sys; print(sys.version_info.minor)" 2>/dev/null)
-        if [ "$major" -ge 3 ] && [ "$minor" -ge 9 ] 2>/dev/null; then
+        if [ "$major" -ge 3 ] && [ "$minor" -ge 10 ] 2>/dev/null; then
             PYTHON="$cmd"
             ok "Found $cmd $version"
             break
         else
-            warn "Found $cmd $version (need 3.9+, skipping)"
+            warn "Found $cmd $version (need 3.10+, skipping)"
         fi
     fi
 done
 
 if [ -z "$PYTHON" ]; then
-    fail "Python 3.9+ is required but not found. Please install it first:
+    fail "Python 3.10+ is required but not found. Please install it first:
        macOS:   brew install python3
        Ubuntu:  sudo apt install python3
        Windows: https://www.python.org/downloads/"

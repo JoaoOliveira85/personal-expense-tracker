@@ -520,7 +520,7 @@ Test files are listed with their counts under [Test structure](#test-structure).
 | `openpyxl` | >=3.1 | xlsx report generation |
 | `fpdf2` | >=2.7 | Monthly PDF report rendering |
 | `pdfplumber` | >=0.10 | PDF table extraction for bank statement parsing |
-| `streamlit` | >=1.30 | Web interface framework for the GUI |
+| `streamlit` | >=1.51 | Web interface framework for the GUI |
 | `pandas` | >=2.0 | Data manipulation for the GUI (used by Streamlit) |
 | `pytest` | >=7.0 | Test framework (dev dependency, in `requirements-dev.txt`) |
 

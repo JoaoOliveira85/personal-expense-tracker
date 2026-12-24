@@ -121,7 +121,7 @@ Run this once when you first clone the project (or on a new computer).
 
 What it does:
 1. Optionally checks out the specified git branch (if `--branch` is given)
-2. Checks that Python 3.9+ is installed
+2. Checks that Python 3.10+ is installed
 3. Creates a virtual environment (`.venv/`)
 4. Installs Python dependencies from `requirements.txt`
 5. Creates the `raw/`, `data/`, `data/advisor/`, `backups/`, and `reports/` directories
@@ -876,7 +876,7 @@ For the full guide — including adding to an existing docker-compose, systemd s
 
 ## Requirements
 
-- **Python 3.9+**
+- **Python 3.10+**
 - **macOS or Linux** (the shell scripts use bash)
 - **Excel**, **Numbers**, **LibreOffice** or **Google Sheets** to view the xlsx report (the ODS report needs LibreOffice or Google Sheets)
 - **Docker** (optional, for containerized deployment)
